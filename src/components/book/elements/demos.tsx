@@ -76,7 +76,7 @@ export function TokenizerDemo() {
   };
 
   const tokenColors = [
-    "bg-blue-100 dark:bg-blue-900/50 border-blue-300 dark:border-blue-700",
+    "bg-accent/10 dark:bg-accent/5 border-accent/30 dark:border-accent/40",
     "bg-green-100 dark:bg-green-900/50 border-green-300 dark:border-green-700",
     "bg-purple-100 dark:bg-purple-900/50 border-purple-300 dark:border-purple-700",
     "bg-amber-100 dark:bg-amber-900/50 border-amber-300 dark:border-amber-700",
@@ -155,7 +155,7 @@ export function ContextWindowDemo() {
           </div>
           <div className="h-8 bg-muted rounded-lg overflow-hidden flex">
             <div 
-              className="bg-blue-500 transition-all duration-300 flex items-center justify-center text-xs text-white font-medium"
+              className="bg-accent transition-all duration-300 flex items-center justify-center text-xs text-white font-medium"
               style={{ width: `${Math.min((promptLength / contextLimit) * 100, 100)}%` }}
             >
               {promptLength > 500 && t("prompt")}
@@ -181,7 +181,7 @@ export function ContextWindowDemo() {
           <div>
             <label className="text-sm flex justify-between mb-1">
               <span>{t("yourPrompt")}</span>
-              <span className="text-blue-600 dark:text-blue-400 font-mono">{promptLength.toLocaleString()} tokens</span>
+              <span className="text-accent dark:text-accent font-mono">{promptLength.toLocaleString()} tokens</span>
             </label>
             <input
               type="range"
@@ -212,7 +212,7 @@ export function ContextWindowDemo() {
           "p-3 rounded-lg text-sm",
           isOverLimit 
             ? "bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300"
-            : "bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300"
+            : "bg-accent/5 dark:bg-accent/10 border border-accent/20 dark:border-accent/30 text-accent dark:text-accent"
         )}>
           {isOverLimit ? (
             <p><span className="font-bold">{t("contextOverflow")}</span> {t("contextOverflowMessage")}</p>

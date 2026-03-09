@@ -1385,7 +1385,7 @@ export function PromptForm({ categories, tags, initialData, initialContributors 
                     index === 3 ? "rounded-br-md sm:rounded-r-md sm:rounded-bl-none border-t border-l sm:border-t-0 sm:border-l-0" : ""
                   } ${
                     promptType === type
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-accent text-primary-foreground"
                       : "bg-background hover:bg-muted"
                   }`}
                 >

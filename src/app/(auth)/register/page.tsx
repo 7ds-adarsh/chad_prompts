@@ -33,20 +33,18 @@ export default async function RegisterPage() {
   }
 
   return (
-    <div className="container flex min-h-[calc(100vh-6rem)] flex-col items-center justify-center py-8">
-      <div className="w-full max-w-sm space-y-4">
-        <div className="text-center space-y-1">
-          <h1 className="text-xl font-semibold">{t("register")}</h1>
-          <p className="text-xs text-muted-foreground">{t("registerDescription")}</p>
-        </div>
-        <div className="border rounded-lg p-4">
-          <AuthContent providers={providers} mode="register" />
-        </div>
-        <p className="text-center text-xs text-muted-foreground">
-          {t("hasAccount")}{" "}
-          <Link href="/login" className="text-foreground hover:underline">{t("login")}</Link>
-        </p>
+    <div className="w-full max-w-sm space-y-5">
+      <div className="space-y-1.5 text-left">
+        <h1 className="text-2xl font-semibold tracking-tight">{t("register")}</h1>
+        <p className="text-xs text-muted-foreground">{t("registerDescription")}</p>
       </div>
+      <div className="border rounded-2xl bg-card/80 p-5 shadow-sm">
+        <AuthContent providers={providers} mode="register" />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        {t("hasAccount")}{" "}
+        <Link href="/login" className="text-foreground hover:underline">{t("login")}</Link>
+      </p>
     </div>
   );
 }

@@ -6,20 +6,20 @@ const useCloneBranding = true;
 export default defineConfig({
   // Branding - your organization's identity
   branding: {
-    name: "Chad_Prompts",
-    logo: "/logo.svg",
-    logoDark: "/logo.svg",
-    favicon: "/logo.svg",
+    name: "ChadPrompts",
+    logo: "/logot.jpeg",
+    logoDark: "/logot.jpeg",
+    favicon: "/logot.jpeg",
     description: "Collect, organize, and share AI prompts",
   },
 
   // Theme - design system configuration
   theme: {
-    radius: "sm",
+    radius: "md",
     variant: "default",
-    density: "default",
+    density: "comfortable",
     colors: {
-      primary: "#6366f1",
+      primary: "#7c3aed",
     },
   },
 
@@ -31,7 +31,7 @@ export default defineConfig({
 
   // Internationalization
   i18n: {
-    locales: ["en"],
+    locales: ["en, hi"],
     defaultLocale: "en",
   },
 
@@ -56,7 +56,9 @@ export default defineConfig({
     sponsors: {
       enabled: true,
       items: [
-        { name: "Acme Inc", logo: "/sponsors/acme.svg", url: "https://acme.com" }
+        { name: "Windsurf", logo: "/sponsors/windsurf.svg", darkLogo: "/sponsors/windsurf-dark.svg", url: "https://wind.surf" },
+        { name: "Devin", logo: "/sponsors/devin.svg", darkLogo: "/sponsors/devin-dark.svg", url: "https://devin.ai" },
+        { name: "Cognition", logo: "/sponsors/cognition.svg", darkLogo: "/sponsors/cognition-dark.svg", url: "https://cognition.ai" }
       ],
     },
   },

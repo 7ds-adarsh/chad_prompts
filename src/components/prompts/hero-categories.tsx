@@ -173,7 +173,7 @@ export function HeroCategories() {
             placeholder={t("searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 h-12 text-base bg-background/80 backdrop-blur-md border-2 border-primary/30 rounded-xl shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full pl-12 pr-4 h-12 text-base bg-background/80 backdrop-blur-md border-2 border-accent/30 rounded-xl shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </form>
@@ -190,13 +190,13 @@ export function HeroCategories() {
             }}
             className={cn(
               "px-2 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-medium whitespace-nowrap truncate",
-              "hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:-translate-y-0.5",
-              "cursor-pointer transition-all duration-200",
+              "hover:bg-accent hover:text-primary-foreground hover:shadow-lg hover:-translate-y-0.5",
+              "cursor-pointer bg-accent hover:bg-accent/80 transition-all duration-200",
               "border border-border/30 rounded-lg backdrop-blur-md",
               "shadow-md animate-float",
               changingIdx === idx && !isFlashing && "opacity-0 scale-95",
               changingIdx === idx && isFlashing 
-                ? "bg-primary/40 scale-105" 
+                ? "bg-accent/40 scale-105" 
                 : "bg-background/80"
             )}
           >

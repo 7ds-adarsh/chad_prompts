@@ -23,7 +23,7 @@ export default async function HomePage() {
   const tNav = await getTranslations("nav");
   const session = await auth();
   const config = await getConfig();
-  
+
   const isOAuth = config.auth.provider !== "credentials";
   // Show register button only for non-logged-in users
   const showRegisterButton = !session && (isOAuth || (config.auth.provider === "credentials" && config.auth.allowRegistration));
@@ -51,31 +51,31 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative py-12 md:py-16 border-b overflow-hidden">
+      <section className="relative py-14 md:py-20 border-b overflow-hidden bg-linear-to-b from-background via-background to-background/60">
         {/* Background - Right Side */}
         {useCloneBranding ? (
-          <div className="absolute top-0 end-0 bottom-0 w-1/2 hidden md:block pointer-events-none overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
-            <Image
-              src={config.branding.logo}
-              alt={config.branding.name}
-              width={800}
-              height={800}
-              className="absolute top-1/2 -translate-y-1/2 -end-20 w-[150%] h-auto opacity-15 dark:hidden"
-            />
-            <Image
-              src={config.branding.logoDark || config.branding.logo}
-              alt={config.branding.name}
-              width={800}
-              height={800}
-              className="absolute top-1/2 -translate-y-1/2 -end-20 w-[150%] h-auto opacity-10 hidden dark:block"
-            />
-          </div>
+          <>
+            <div className="absolute top-0 end-0 bottom-0 w-1/2 hidden md:block pointer-events-none overflow-hidden">
+              <div className="absolute inset-0 bg-linear-to-r rtl:bg-linear-to-l from-background via-background/80 to-transparent z-10" />
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute top-1/2 -translate-y-1/2 -end-20 w-[150%] h-auto opacity-15 dark:opacity-10"
+              >
+                <source src="/logo-animated.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="absolute left-3/5 inset-0 hidden lg:flex flex-col items-right justify-center z-30 pe-8 pointer-events-auto gap-6">
+              <HeroCategories />
+            </div>
+          </>
         ) : (
           <div className="absolute top-0 end-0 bottom-0 w-1/3 2xl:w-1/2 hidden md:block pointer-events-none">
             {/* Video background */}
             <div className="absolute inset-0">
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
+              <div className="absolute inset-0 bg-linear-to-r rtl:bg-linear-to-l from-background via-background/80 to-transparent z-10" />
               <video
                 autoPlay
                 loop
@@ -95,17 +95,17 @@ export default async function HomePage() {
                 <div className="flex items-center gap-3">
                   <CliCommand />
                   {config.branding.appStoreUrl && (
-                  <Link
-                    href={config.branding.appStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-2.5 2xl:px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700 dark:border-zinc-600"
-                  >
-                    <svg className="h-4 w-4 text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <span className="hidden 2xl:inline text-sm font-medium text-zinc-100 whitespace-nowrap">App Store</span>
-                  </Link>
+                    <Link
+                      href={config.branding.appStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 h-10 px-2.5 2xl:px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700 dark:border-zinc-600"
+                    >
+                      <svg className="h-4 w-4 text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                      </svg>
+                      <span className="hidden 2xl:inline text-sm font-medium text-zinc-100 whitespace-nowrap">App Store</span>
+                    </Link>
                   )}
                   {config.branding.chromeExtensionUrl && (
                     <ExtensionLink url={config.branding.chromeExtensionUrl} />
@@ -115,7 +115,7 @@ export default async function HomePage() {
                     className="inline-flex items-center justify-center gap-2 h-10 px-2.5 2xl:px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700 dark:border-zinc-600"
                   >
                     <svg className="h-4 w-4 text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M6.004 15.492v2.504L0 11.992l1.258-1.249Zm2.504 2.504H6.004L12.008 24l1.253-1.253zm14.24-4.747L24 11.997 12.003 0 10.75 1.251 15.491 6h-2.865L9.317 2.692 8.065 3.944l2.06 2.06H8.691v9.31H18v-1.432l2.06 2.06 1.252-1.252-3.312-3.32V8.506ZM6.63 5.372 5.38 6.625l1.342 1.343 1.251-1.253Zm10.655 10.655-1.247 1.251 1.342 1.343 1.253-1.251zM3.944 8.059 2.692 9.31l3.312 3.314v-2.506zm9.936 9.937h-2.504l3.314 3.312 1.25-1.252z"/>
+                      <path d="M6.004 15.492v2.504L0 11.992l1.258-1.249Zm2.504 2.504H6.004L12.008 24l1.253-1.253zm14.24-4.747L24 11.997 12.003 0 10.75 1.251 15.491 6h-2.865L9.317 2.692 8.065 3.944l2.06 2.06H8.691v9.31H18v-1.432l2.06 2.06 1.252-1.252-3.312-3.32V8.506ZM6.63 5.372 5.38 6.625l1.342 1.343 1.251-1.253Zm10.655 10.655-1.247 1.251 1.342 1.343 1.253-1.251zM3.944 8.059 2.692 9.31l3.312 3.314v-2.506zm9.936 9.937h-2.504l3.314 3.312 1.25-1.252z" />
                     </svg>
                     <span className="hidden 2xl:inline text-sm font-medium text-zinc-100 whitespace-nowrap">Raycast</span>
                   </Link>
@@ -124,30 +124,77 @@ export default async function HomePage() {
             </div>
           </div>
         )}
-        
+
         <div className="container relative z-20">
           <div className="max-w-2xl">
             {useCloneBranding ? (
-              <>
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl !text-2xl sm:!text-3xl md:!text-4xl lg:!text-5xl text-primary">
-                  {config.branding.name}
-                </h1>
-                <p className="mt-6 text-muted-foreground text-lg max-w-xl">
-                  {config.branding.description}
-                </p>
-              </>
+              <div className="space-y-8">
+                <div className="space-y-4">
+                  <p className="text-xs font-medium tracking-[0.18em] uppercase text-muted-foreground">
+                    16+ curated prompts for every use case
+                  </p>
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-balance">
+                    The Ultimate AI Prompt Library for <AnimatedText className="inline-block bg-linear-to-r from-[#c4b5fd] via-[#7c3aed] to-[#06b6d4] bg-size-[200%_100%] bg-clip-text text-transparent animate-gradient">Creators</AnimatedText>
+                  </h1>
+                  <p className="text-base md:text-lg text-muted-foreground max-w-xl">
+                    Discover, copy, and use battle-tested prompts that unlock the full power of AI. From coding wizards to creative writers — one library for all.
+                  </p>
+                </div>
+
+                <div className="inline-flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-muted-foreground">Try:</span>
+                  <Link href={`/prompts?q=${encodeURIComponent("Code reviewer")}&ai=1`} className="inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium hover:bg-card/80 transition-colors">
+                    Code reviewer
+                  </Link>
+                  <Link href={`/prompts?q=${encodeURIComponent("Email writer")}&ai=1`} className="inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium hover:bg-card/80 transition-colors">
+                    Email writer
+                  </Link>
+                  <Link href={`/prompts?q=${encodeURIComponent("Business plan")}&ai=1`} className="inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium hover:bg-card/80 transition-colors">
+                    Business plan
+                  </Link>
+                  <Link href={`/prompts?q=${encodeURIComponent("Story generator")}&ai=1`} className="inline-flex items-center rounded-full border bg-card px-3 py-1 text-xs font-medium hover:bg-card/80 transition-colors">
+                    Story generator
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                  <div className="rounded-2xl border bg-card/80 px-3 py-3">
+                    <div className="text-lg font-semibold">16+</div>
+                    <div className="text-xs text-muted-foreground">Prompts</div>
+                  </div>
+                  <div className="rounded-2xl border bg-card/80 px-3 py-3">
+                    <div className="text-lg font-semibold">8</div>
+                    <div className="text-xs text-muted-foreground">Categories</div>
+                  </div>
+                  <div className="rounded-2xl border bg-card/80 px-3 py-3">
+                    <div className="text-lg font-semibold">2.4k+</div>
+                    <div className="text-xs text-muted-foreground">Users</div>
+                  </div>
+                  <div className="rounded-2xl border bg-card/80 px-3 py-3">
+                    <div className="text-lg font-semibold">847</div>
+                    <div className="text-xs text-muted-foreground">Copies today</div>
+                  </div>
+                </div>
+              </div>
             ) : (
               <>
-                <h1 className="space-y-0 overflow-visible">
-                  <AnimatedText className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-none text-balance">{tHomepage("heroTitle")}</AnimatedText>
-                  <AnimatedText className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl italic font-display tracking-tight leading-none whitespace-nowrap">{tHomepage("heroSubtitle")}</AnimatedText>
+                <h1 className="space-y-2 overflow-visible">
+                  <AnimatedText className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-4">
+                    {tHomepage("heroBadge")}
+                  </AnimatedText>
+                  <AnimatedText className="block text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-bold tracking-tight leading-tight text-balance">
+                    {tHomepage("heroTitle")}
+                  </AnimatedText>
+                  <AnimatedText className="block text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-display tracking-tight leading-tight text-muted-foreground">
+                    {tHomepage("heroSubtitle")}
+                  </AnimatedText>
                 </h1>
                 <p className="mt-6 text-muted-foreground text-lg max-w-xl">
                   {tHomepage("heroDescription")}
                 </p>
-                
+
                 {/* Feature badges */}
-                <div className="mt-8 flex flex-wrap gap-4">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Code className="h-5 w-5 text-primary" />
                     <span>{tHomepage("heroFeature1")}</span>
@@ -166,7 +213,7 @@ export default async function HomePage() {
 
             <div className="mt-10 flex flex-col gap-4">
               <div className="flex flex-wrap gap-3">
-                <Button size="lg" asChild>
+                <Button size="lg" className="bg-accent hover:bg-accent/50" asChild>
                   <Link href={session ? "/feed" : "/prompts"}>
                     {session ? tHomepage("viewFeed") : tHomepage("browsePrompts")}
                     <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -191,17 +238,17 @@ export default async function HomePage() {
               </div>
               {!useCloneBranding && (
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-                  <Link 
-                    href="https://github.com/f/prompts.chat/stargazers" 
-                    target="_blank" 
+                  <Link
+                    href="https://github.com/f/prompts.chat/stargazers"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <Star className="h-4 w-4 text-amber-500" />
                     <span>{tHomepage("beStargazer", { count: (githubStars + 1).toLocaleString(), ordinal: getOrdinalSuffix(githubStars + 1) })}</span>
                   </Link>
-                  <Link 
-                    href="/about" 
+                  <Link
+                    href="/about"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <History className="h-4 w-4" />
@@ -210,15 +257,15 @@ export default async function HomePage() {
                 </div>
               )}
             </div>
-            
+
             {/* Mobile Hero Categories */}
-            <div className="mt-8 lg:hidden">
+            <div className="mt-10 lg:hidden">
               <HeroCategories />
             </div>
 
             {/* Tablet Clients Section - hidden on mobile phones */}
             {!useCloneBranding && (
-              <div className="mt-8 hidden sm:flex lg:hidden flex-col items-center gap-3">
+              <div className="mt-10 hidden sm:flex lg:hidden flex-col items-center gap-3">
                 <span className="text-xs text-muted-foreground uppercase tracking-wider">{tHomepage("clients")}</span>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   <CliCommand />
@@ -230,7 +277,7 @@ export default async function HomePage() {
                       className="inline-flex items-center justify-center gap-2 h-10 px-2.5 md:px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700 dark:border-zinc-600"
                     >
                       <svg className="h-4 w-4 text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
                       </svg>
                       <span className="hidden md:inline text-sm font-medium text-zinc-100 whitespace-nowrap">App Store</span>
                     </Link>
@@ -243,7 +290,7 @@ export default async function HomePage() {
                     className="inline-flex items-center justify-center gap-2 h-10 px-2.5 md:px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700 dark:border-zinc-600"
                   >
                     <svg className="h-4 w-4 text-zinc-100" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M6.004 15.492v2.504L0 11.992l1.258-1.249Zm2.504 2.504H6.004L12.008 24l1.253-1.253zm14.24-4.747L24 11.997 12.003 0 10.75 1.251 15.491 6h-2.865L9.317 2.692 8.065 3.944l2.06 2.06H8.691v9.31H18v-1.432l2.06 2.06 1.252-1.252-3.312-3.32V8.506ZM6.63 5.372 5.38 6.625l1.342 1.343 1.251-1.253Zm10.655 10.655-1.247 1.251 1.342 1.343 1.253-1.251zM3.944 8.059 2.692 9.31l3.312 3.314v-2.506zm9.936 9.937h-2.504l3.314 3.312 1.25-1.252z"/>
+                      <path d="M6.004 15.492v2.504L0 11.992l1.258-1.249Zm2.504 2.504H6.004L12.008 24l1.253-1.253zm14.24-4.747L24 11.997 12.003 0 10.75 1.251 15.491 6h-2.865L9.317 2.692 8.065 3.944l2.06 2.06H8.691v9.31H18v-1.432l2.06 2.06 1.252-1.252-3.312-3.32V8.506ZM6.63 5.372 5.38 6.625l1.342 1.343 1.251-1.253Zm10.655 10.655-1.247 1.251 1.342 1.343 1.253-1.251zM3.944 8.059 2.692 9.31l3.312 3.314v-2.506zm9.936 9.937h-2.504l3.314 3.312 1.25-1.252z" />
                     </svg>
                     <span className="hidden md:inline text-sm font-medium text-zinc-100 whitespace-nowrap">Raycast</span>
                   </Link>
@@ -256,7 +303,7 @@ export default async function HomePage() {
 
       {/* Sponsors Section */}
       {config.homepage?.sponsors?.enabled && config.homepage.sponsors.items.length > 0 && (
-        <section className="py-8 border-b">
+        <section className="py-10 border-b bg-card/40">
           <div className="container">
             {!useCloneBranding && (
               <div className="flex items-center justify-center gap-2 mb-4">

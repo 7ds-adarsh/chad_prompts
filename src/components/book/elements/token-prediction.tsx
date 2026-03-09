@@ -125,13 +125,13 @@ export function TokenPredictionDemo() {
   const getProbabilityColor = (prob: number): string => {
     if (prob >= 0.7) return "bg-green-500";
     if (prob >= 0.3) return "bg-amber-500";
-    return "bg-blue-500";
+    return "bg-accent";
   };
 
   const getTokenStyle = (prob: number): string => {
     if (prob >= 0.7) return "bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200";
     if (prob >= 0.3) return "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200";
-    return "bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200";
+    return "bg-accent/10 dark:bg-accent/5 text-accent dark:text-accent";
   };
 
   const formatToken = (token: string): string => {

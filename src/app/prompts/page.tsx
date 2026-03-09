@@ -262,10 +262,10 @@ export default async function PromptsPage({ searchParams }: PromptsPageProps) {
   ]);
 
   return (
-    <div className="container py-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+    <div className="container py-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
         <div className="flex items-baseline gap-2">
-          <h1 className="text-lg font-semibold">{t("title")}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <span className="text-xs text-muted-foreground">{tSearch("found", { count: total })}</span>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">

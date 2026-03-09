@@ -193,18 +193,18 @@ export function ActivityChart({ data, locale = "en", selectedDate, onDateClick }
                           onClick={handleClick}
                           className={`
                             w-[10px] h-[10px] rounded-full transition-all cursor-pointer
-                            ${isToday ? "ring-1 ring-primary ring-offset-1 ring-offset-background" : ""}
+                            ${isToday ? "ring-1 ring-accent ring-offset-1 ring-offset-background" : ""}
                             ${isSelected ? "ring-2 ring-foreground ring-offset-1 ring-offset-background scale-125" : ""}
                             ${
                               intensity === 0
                                 ? "bg-muted"
                                 : intensity === 1
-                                ? "bg-primary/20"
+                                ? "bg-accent/20"
                                 : intensity === 2
-                                ? "bg-primary/40"
+                                ? "bg-accent/40"
                                 : intensity === 3
-                                ? "bg-primary/70"
-                                : "bg-primary"
+                                ? "bg-accent/70"
+                                : "bg-accent"
                             }
                           `}
                         />
@@ -235,10 +235,10 @@ export function ActivityChart({ data, locale = "en", selectedDate, onDateClick }
         <div className="flex items-center gap-1 mt-3 text-xs text-muted-foreground justify-end">
           <span>{t("less")}</span>
           <div className="w-[10px] h-[10px] rounded-full bg-muted" />
-          <div className="w-[10px] h-[10px] rounded-full bg-primary/20" />
-          <div className="w-[10px] h-[10px] rounded-full bg-primary/40" />
-          <div className="w-[10px] h-[10px] rounded-full bg-primary/70" />
-          <div className="w-[10px] h-[10px] rounded-full bg-primary" />
+          <div className="w-[10px] h-[10px] rounded-full bg-accent/20" />
+          <div className="w-[10px] h-[10px] rounded-full bg-accent/40" />
+          <div className="w-[10px] h-[10px] rounded-full bg-accent/70" />
+          <div className="w-[10px] h-[10px] rounded-full bg-accent" />
           <span>{t("more")}</span>
         </div>
       </div>

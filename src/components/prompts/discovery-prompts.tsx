@@ -131,10 +131,10 @@ export async function DiscoveryPrompts({ isHomepage = false }: DiscoveryPromptsP
   const mostContributed = mostContributedRaw.map(mapPrompt);
 
   return (
-    <div className={isHomepage ? "flex flex-col" : "container py-6"}>
+    <div className={isHomepage ? "flex flex-col" : "container py-10"}>
       {/* Featured Prompts Section */}
       {featuredPrompts.length > 0 && (
-        <section className={isHomepage ? "py-12 border-b" : "pb-8 mb-8 border-b"}>
+        <section className={isHomepage ? "py-12 border-b bg-background/40" : "pb-10 mb-10 border-b"}>
           <div className={isHomepage ? "container" : ""}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ export async function DiscoveryPrompts({ isHomepage = false }: DiscoveryPromptsP
 
       {/* Today's Most Upvoted Section */}
       {todaysMostUpvoted.length > 0 && (
-        <section className={isHomepage ? "py-12 border-b" : "pb-8 mb-8 border-b"}>
+        <section className={isHomepage ? "py-12 border-b bg-background/40" : "pb-10 mb-10 border-b"}>
           <div className={isHomepage ? "container" : ""}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export async function DiscoveryPrompts({ isHomepage = false }: DiscoveryPromptsP
 
       {/* Latest Prompts Section */}
       {latestPrompts.length > 0 && (
-        <section className={isHomepage ? "py-12 border-b" : "pb-8 mb-8 border-b"}>
+        <section className={isHomepage ? "py-12 border-b bg-background/40" : "pb-10 mb-10 border-b"}>
           <div className={isHomepage ? "container" : ""}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ export async function DiscoveryPrompts({ isHomepage = false }: DiscoveryPromptsP
 
       {/* Recently Updated Section */}
       {recentlyUpdated.length > 0 && (
-        <section className={isHomepage ? "py-12 border-b" : "pb-8 mb-8 border-b"}>
+        <section className={isHomepage ? "py-12 border-b bg-background/40" : "pb-10 mb-10 border-b"}>
           <div className={isHomepage ? "container" : ""}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
@@ -234,7 +234,7 @@ export async function DiscoveryPrompts({ isHomepage = false }: DiscoveryPromptsP
 
       {/* Most Contributed Section */}
       {mostContributed.length > 0 && (
-        <section className={isHomepage ? "py-12 border-b" : "pb-8"}>
+        <section className={isHomepage ? "py-12 border-b bg-background/40" : "pb-10"}>
           <div className={isHomepage ? "container" : ""}>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">

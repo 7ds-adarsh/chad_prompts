@@ -97,7 +97,7 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full h-8 text-sm" disabled={isLoading}>
+        <Button type="submit" className="w-full bg-accent hover:bg-accent/80 h-8 text-sm" disabled={isLoading}>
           {isLoading && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
           {t("login")}
         </Button>

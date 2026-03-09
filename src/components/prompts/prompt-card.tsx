@@ -170,13 +170,13 @@ export function PromptCard({ prompt, showPinButton = false, isPinned = false }: 
 
   return (
     <div 
-      className={`group border rounded-[var(--radius)] overflow-hidden hover:border-foreground/20 transition-colors flex flex-col ${hasMediaBackground || isAudio ? "" : "p-4"}`}
+      className={`group border bg-card/80 backdrop-blur-sm rounded-(--radius) shadow-sm hover:shadow-md hover:border-primary/20 transition-all flex flex-col ${hasMediaBackground || isAudio ? "" : "p-4"}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       {/* Image/Video Background for IMAGE/VIDEO type or STRUCTURED with media */}
       {hasMediaBackground && (
-        <div className="relative bg-muted">
+        <div className="relative bg-muted/60">
           {prompt.mediaUrl && !imageError ? (
             isVideo ? (
               <video
@@ -203,7 +203,7 @@ export function PromptCard({ prompt, showPinButton = false, isPinned = false }: 
               <ImageIcon className="h-8 w-8 text-muted-foreground/30" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-linear-to-t from-background/95 via-background/40 to-transparent pointer-events-none" />
           {/* Badges overlay */}
           <div className="absolute top-2 right-2 flex items-center gap-1.5">
             {isFlowStart && (
@@ -276,7 +276,7 @@ export function PromptCard({ prompt, showPinButton = false, isPinned = false }: 
               preview
             />
           ) : (
-            <pre className={`text-xs text-muted-foreground bg-muted p-2 rounded overflow-hidden font-mono h-full whitespace-pre-wrap break-words ${hasMediaBackground ? "line-clamp-2" : "line-clamp-4"}`}>
+            <pre className={`text-xs text-muted-foreground bg-muted/70 p-2 rounded-md overflow-hidden font-mono h-full whitespace-pre-wrap wrap-break-word ${hasMediaBackground ? "line-clamp-2" : "line-clamp-4"}`}>
               {contentHasVariables ? renderContentWithVariables(prompt.content) : prompt.content}
             </pre>
           )}

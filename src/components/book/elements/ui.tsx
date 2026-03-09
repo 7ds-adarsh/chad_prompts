@@ -46,9 +46,9 @@ interface CalloutProps {
 export function Callout({ type = "info", title, children }: CalloutProps) {
   const styles = {
     info: {
-      bg: "bg-blue-50 dark:bg-blue-950/30",
-      border: "border-blue-200 dark:border-blue-800",
-      icon: <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
+      bg: "bg-accent/10 dark:bg-accent/5",
+      border: "border-accent/20 dark:border-accent/30",
+      icon: <Info className="h-5 w-5 text-accent dark:text-accent" />,
     },
     warning: {
       bg: "bg-amber-50 dark:bg-amber-950/30",

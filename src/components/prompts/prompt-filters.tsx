@@ -87,7 +87,7 @@ export function PromptFilters({ categories, tags, currentFilters, aiSearchEnable
 
   return (
     <div className="space-y-4">
-    <div className="space-y-4 p-0 pt-4 border-t lg:pt-4 lg:p-4 lg:border lg:rounded-lg text-sm">
+    <div className="space-y-4 p-0 pt-4 border-t lg:pt-4 lg:p-4 lg:border lg:rounded-2xl lg:bg-card/70 lg:backdrop-blur-sm text-sm">
       {/* Mobile: Compact search with filter toggle */}
       <div className="lg:hidden space-y-3">
         {/* Search bar with AI toggle and filter toggle */}

@@ -27,7 +27,7 @@ interface SavedState {
 
 const partColors: Record<PartType, { bg: string; border: string; text: string; emoji: string }> = {
   role: { bg: "bg-purple-100", border: "border-purple-400", text: "text-purple-700", emoji: "🎭" },
-  task: { bg: "bg-blue-100", border: "border-blue-400", text: "text-blue-700", emoji: "✏️" },
+  task: { bg: "bg-accent/10", border: "border-accent", text: "text-accent", emoji: "✏️" },
   context: { bg: "bg-green-100", border: "border-green-400", text: "text-green-700", emoji: "📖" },
   constraint: { bg: "bg-orange-100", border: "border-orange-400", text: "text-orange-700", emoji: "📏" },
 };

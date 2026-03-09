@@ -13,8 +13,8 @@ const kidsFont = Schoolbell({
 // Mini Promi icon for header
 function MiniPromi({ className }: { className?: string }) {
   return (
-    <svg 
-      viewBox="0 0 16 20" 
+    <svg
+      viewBox="0 0 16 20"
       className={className}
       style={{ imageRendering: "pixelated" }}
     >
@@ -100,7 +100,8 @@ const languages = [
   { code: "fa", name: "فارسی" },
   { code: "ru", name: "Русский" },
   { code: "he", name: "עברית" },
-  { code: "el", name: "Ελληνικά" }
+  { code: "el", name: "Ελληνικά" },
+  { code: "hi", name: "हिन्दी" },
 ];
 
 interface HeaderProps {
@@ -143,8 +144,8 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
   };
 
   return (
-    <header className="sticky top-[0px] z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className={`flex h-12 items-center gap-4 ${pathname === "/developers" ? "px-4" : "container"}`}>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl supports-backdrop-filter:bg-background/60">
+      <div className={`flex h-14 items-center gap-4 ${pathname === "/developers" ? "px-4" : "container"}`}>
         {/* Mobile menu */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild className="md:hidden">
@@ -183,15 +184,15 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                 <div className="space-y-1">
                   {user && (
                     <>
-                      <Link 
-                        href="/collection" 
+                      <Link
+                        href="/collection"
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                       >
                         {t("nav.collection")}
                       </Link>
-                      <Link 
-                        href="/feed" 
+                      <Link
+                        href="/feed"
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                       >
@@ -199,58 +200,58 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                       </Link>
                     </>
                   )}
-                  <Link 
-                    href="/prompts" 
+                  <Link
+                    href="/prompts"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.prompts")}
                   </Link>
-                  <Link 
-                    href="/skills" 
+                  <Link
+                    href="/skills"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.skills")}
                   </Link>
-                  <Link 
-                    href="/workflows" 
+                  <Link
+                    href="/workflows"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.workflows")}
                   </Link>
-                  <Link 
-                    href="/categories" 
+                  <Link
+                    href="/categories"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.categories")}
                   </Link>
-                  <Link 
-                    href="/tags" 
+                  <Link
+                    href="/tags"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.tags")}
                   </Link>
-                  <Link 
-                    href="/discover" 
+                  <Link
+                    href="/discover"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("feed.discover")}
                   </Link>
-                  <Link 
-                    href="/promptmasters" 
+                  <Link
+                    href="/promptmasters"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     {t("nav.promptmasters")}
                   </Link>
                   {!branding.useCloneBranding && (
-                    <Link 
-                      href="https://fka.gumroad.com/l/art-of-chatgpt-prompting" 
+                    <Link
+                      href="https://fka.gumroad.com/l/art-of-chatgpt-prompting"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                     >
@@ -259,13 +260,13 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                     </Link>
                   )}
                   {!branding.useCloneBranding && (
-                    <a 
-                      href="/kids" 
+                    <a
+                      href="/kids"
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors ${kidsFont.className}`}
                     >
                       <MiniPromi className="h-5 w-4" />
-                      <span className="font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                      <span className="font-bold bg-linear-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
                         {t("nav.forKids")}
                       </span>
                     </a>
@@ -287,15 +288,15 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
         {!branding.useCloneBranding ? (
           <ContextMenu>
             <ContextMenuTrigger asChild>
-              <Link href="/" className="flex gap-2">
+              <Link href="/" className="flex items-center gap-2">
                 {branding.logo && (
                   <>
                     <Image
                       src={branding.logo}
                       alt={branding.name}
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 dark:hidden"
+                      width={50}
+                      height={50}
+                      className="h-10 w-10 dark:hidden"
                     />
                     <Image
                       src={branding.logoDark || branding.logo}
@@ -306,7 +307,7 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                     />
                   </>
                 )}
-                <span className="font-semibold leading-none mt-[2px]">{branding.name}</span>
+                <span className="font-semibold leading-none">{branding.name}</span>
               </Link>
             </ContextMenuTrigger>
             <ContextMenuContent>
@@ -321,26 +322,26 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
             </ContextMenuContent>
           </ContextMenu>
         ) : (
-          <Link href="/" className="flex gap-2">
+          <Link href="/" className="flex items-center gap-2">
             {branding.logo && (
               <>
                 <Image
                   src={branding.logo}
                   alt={branding.name}
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 dark:hidden"
+                  width={50}
+                  height={50}
+                  className="h-10 w-10 dark:hidden"
                 />
                 <Image
                   src={branding.logoDark || branding.logo}
                   alt={branding.name}
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 hidden dark:block"
+                  width={50}
+                  height={50}
+                  className="h-10 w-10 hidden dark:block"
                 />
               </>
             )}
-            <span className="font-semibold leading-none mt-[2px]">{branding.name}</span>
+            <span className="font-semibold leading-none">{branding.name}</span>
           </Link>
         )}
 
@@ -435,7 +436,7 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                   <DropdownMenuItem asChild>
                     <a href="/kids" className={kidsFont.className}>
                       <MiniPromi className="mr-2 h-4 w-4" />
-                      <span className="font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                      <span className="font-bold bg-linear-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
                         {t("nav.forKids")}
                       </span>
                     </a>
@@ -469,12 +470,12 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
 
           {/* For Kids link */}
           {!branding.useCloneBranding && (
-            <a 
-              href="/kids" 
+            <a
+              href="/kids"
               className={`hidden 2xl:flex items-center gap-1 px-2 py-1 rounded-md hover:bg-accent transition-colors ${kidsFont.className}`}
             >
               <MiniPromi className="h-5 w-4" />
-              <span className="text-sm font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
+              <span className="text-sm font-bold bg-linear-to-r from-pink-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent">
                 {t("nav.forKids")}
               </span>
             </a>
@@ -516,7 +517,7 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
               >
                 {browserType === "firefox" ? (
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="#FF7139">
-                    <path d="M20.452 3.445a11.002 11.002 0 00-2.482-1.908C16.944.997 15.098.093 12.477.032c-.734-.017-1.457.03-2.174.144-.72.114-1.398.292-2.118.56-1.017.377-1.996.975-2.574 1.554.583-.349 1.476-.733 2.55-.992a10.083 10.083 0 013.729-.167c2.341.34 4.178 1.381 5.48 2.625a8.066 8.066 0 011.298 1.587c1.468 2.382 1.33 5.376.184 7.142-.85 1.312-2.67 2.544-4.37 2.53-.583-.023-1.438-.152-2.25-.566-2.629-1.343-3.021-4.688-1.118-6.306-.632-.136-1.82.13-2.646 1.363-.742 1.107-.7 2.816-.242 4.028a6.473 6.473 0 01-.59-1.895 7.695 7.695 0 01.416-3.845A8.212 8.212 0 019.45 5.399c.896-1.069 1.908-1.72 2.75-2.005-.54-.471-1.411-.738-2.421-.767C8.31 2.583 6.327 3.061 4.7 4.41a8.148 8.148 0 00-1.976 2.414c-.455.836-.691 1.659-.697 1.678.122-1.445.704-2.994 1.248-4.055-.79.413-1.827 1.668-2.41 3.042C.095 9.37-.2 11.608.14 13.989c.966 5.668 5.9 9.982 11.843 9.982C18.62 23.971 24 18.591 24 11.956a11.93 11.93 0 00-3.548-8.511z"/>
+                    <path d="M20.452 3.445a11.002 11.002 0 00-2.482-1.908C16.944.997 15.098.093 12.477.032c-.734-.017-1.457.03-2.174.144-.72.114-1.398.292-2.118.56-1.017.377-1.996.975-2.574 1.554.583-.349 1.476-.733 2.55-.992a10.083 10.083 0 013.729-.167c2.341.34 4.178 1.381 5.48 2.625a8.066 8.066 0 011.298 1.587c1.468 2.382 1.33 5.376.184 7.142-.85 1.312-2.67 2.544-4.37 2.53-.583-.023-1.438-.152-2.25-.566-2.629-1.343-3.021-4.688-1.118-6.306-.632-.136-1.82.13-2.646 1.363-.742 1.107-.7 2.816-.242 4.028a6.473 6.473 0 01-.59-1.895 7.695 7.695 0 01.416-3.845A8.212 8.212 0 019.45 5.399c.896-1.069 1.908-1.72 2.75-2.005-.54-.471-1.411-.738-2.421-.767C8.31 2.583 6.327 3.061 4.7 4.41a8.148 8.148 0 00-1.976 2.414c-.455.836-.691 1.659-.697 1.678.122-1.445.704-2.994 1.248-4.055-.79.413-1.827 1.668-2.41 3.042C.095 9.37-.2 11.608.14 13.989c.966 5.668 5.9 9.982 11.843 9.982C18.62 23.971 24 18.591 24 11.956a11.93 11.93 0 00-3.548-8.511z" />
                   </svg>
                 ) : (
                   <Chromium className="h-4 w-4" />
@@ -645,7 +646,7 @@ export function Header({ authProvider = "credentials", allowRegistration = true 
                 <Link href="/login">{t("nav.login")}</Link>
               </Button>
               {authProvider === "credentials" && allowRegistration && (
-                <Button size="sm" className="h-8 text-xs" asChild>
+                <Button size="sm" className="h-8 text-xs bg-accent hover:bg-accent/90 text-white" asChild>
                   <Link href="/register">
                     {t("nav.register")}
                   </Link>

@@ -47,72 +47,99 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Theme copied from Figma dev site theme.css */
+  --font-size: 16px;
+  --radius: 0.75rem;
+
+  /* Base surface + text (charcoal + light foreground) */
+  --background: #0d0d11;               /* charcoal black */
+  --foreground: #f3f4f6;
+
+  /* Surfaces */
+  --card: #161618;
+  --card-foreground: #f3f4f6;
+  --popover: #161618;
+  --popover-foreground: #f3f4f6;
+
+  /* Brand colors */
+  --primary: #7c3aed;                  /* violet */
+  --primary-foreground: #ffffff;
+  --secondary: #1f1f23;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1a1a1e;
+  --muted-foreground: #6b7280;
+  --accent: #c77313;
+  --accent-foreground: #ffffff;
+
+  /* Status */
+  --destructive: #ef4444;
+
+  /* Borders / inputs / focus ring */
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #7c3aed;
+
+  /* Charts */
+  --chart-1: #7c3aed;
+  --chart-2: #06b6d4;
+  --chart-3: #a78bfa;
+  --chart-4: #67e8f9;
+  --chart-5: #c4b5fd;
+
+  /* Sidebar surfaces */
+  --sidebar: #111113;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: #7c3aed;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f1f23;
+  --sidebar-accent-foreground: #e5e7eb;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #7c3aed;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Use the same violet + charcoal palette in dark mode */
+  --background: #0d0d11;
+  --foreground: #f3f4f6;
+
+  --card: #161618;
+  --card-foreground: #f3f4f6;
+  --popover: #161618;
+  --popover-foreground: #f3f4f6;
+
+  --primary: #6b1790;
+  --primary-foreground: #ffffff;
+  --secondary: #1f1f23;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1a1a1e;
+  --muted-foreground: #6b7280;
+  --accent: #6b1790;
+  --accent-foreground: #ffffff;
+
+  /* Status */
+  --destructive: #ef4444;
+
+  /* Borders / inputs / focus ring */
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #7c3aed;
+
+  /* Charts */
+  --chart-1: #7c3aed;
+  --chart-2: #06b6d4;
+  --chart-3: #a78bfa;
+  --chart-4: #67e8f9;
+  --chart-5: #c4b5fd;
+
+  /* Sidebar */
+  --sidebar: #111113;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: #7c3aed;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f1f23;
+  --sidebar-accent-foreground: #e5e7eb;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #7c3aed;
 }
 
 @layer base {
@@ -640,7 +667,7 @@
 .pixel-btn {
   position: relative;
   border: none;
-  background: linear-gradient(180deg, #4A90D9 0%, #357ABD 100%);
+  background: linear-gradient(180deg, #3e0f52 0%, #6b1790 100%);
   color: white !important;
   text-decoration: none !important;
   color: white;
@@ -652,7 +679,7 @@
     100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
     4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
   );
-  box-shadow: 0 4px 0 #2563EB;
+  box-shadow: 0 4px 0 #6b1790;
   transition: all 0.1s;
 }
 

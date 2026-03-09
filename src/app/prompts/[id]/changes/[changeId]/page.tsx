@@ -163,13 +163,13 @@ export default async function ChangeRequestPage({ params }: ChangeRequestPagePro
             original={changeRequest.originalContent}
             modified={changeRequest.proposedContent}
           />
-        )}
+        )}blue-400
       </div>
 
       {/* Review note (if exists) */}
       {changeRequest.reviewNote && (
-        <div className="mb-6 p-4 rounded-lg border border-blue-500/20 bg-blue-500/5">
-          <p className="text-xs font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide mb-2">{t("reviewNote")}</p>
+        <div className="mb-6 p-4 rounded-lg border border-blue-400/20 bg-blue-400/5">
+          <p className="text-xs font-medium text-blue-400 dark:text-blue-400 uppercase tracking-wide mb-2">{t("reviewNote")}</p>
           <p className="text-sm whitespace-pre-wrap">{changeRequest.reviewNote}</p>
         </div>
       )}
